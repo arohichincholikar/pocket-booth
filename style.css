@@ -1,0 +1,478 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --ink: #1c1a1b;
+  --paper: #f8f3ec;
+  --blush: #efc7cf;
+  --cream: #fffaf2;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+button,
+input {
+  font-family: "Courier New", monospace;
+}
+
+button {
+  border: 1.5px solid var(--ink);
+  background: rgba(255, 250, 242, 0.85);
+  color: var(--ink);
+  padding: 11px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.78rem;
+  text-transform: lowercase;
+  letter-spacing: 1px;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: 0.2s ease;
+}
+
+button:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--ink);
+  background: white;
+}
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  padding: 28px;
+}
+
+.screen.active {
+  display: block;
+}
+
+/* global background */
+.story-bg {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(255,255,255,0.28) 1px, transparent 1px),
+    repeating-linear-gradient(
+      90deg,
+      #efc7cf 0 28px,
+      #f7e1e5 28px 46px,
+      #efe5d3 46px 70px
+    );
+}
+
+.story-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,255,255,0.35), transparent 22%),
+    radial-gradient(circle at 80% 70%, rgba(255,255,255,0.22), transparent 24%);
+  pointer-events: none;
+}
+
+.story-bg::after {
+  content: "✦       ♡         ★        ✦       ♡       ★";
+  position: absolute;
+  inset: 0;
+  color: rgba(255, 250, 220, 0.72);
+  font-size: 42px;
+  letter-spacing: 48px;
+  line-height: 4;
+  transform: rotate(-8deg);
+  pointer-events: none;
+  text-shadow: 1px 1px 0 rgba(28, 26, 27, 0.15);
+}
+
+/* landing */
+.tiny-nav {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  font-family: "Courier New", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 1px;
+  text-transform: lowercase;
+}
+
+.landing-composition {
+  position: relative;
+  z-index: 2;
+  min-height: calc(100vh - 56px);
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  align-items: center;
+  gap: 60px;
+  width: min(980px, 100%);
+  margin: 0 auto;
+}
+
+.sample-strip {
+  justify-self: center;
+  width: 145px;
+  padding: 7px;
+  background: #050505;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.28);
+}
+
+.sample-strip div {
+  height: 155px;
+  margin-bottom: 7px;
+  background:
+    linear-gradient(rgba(0,0,0,0.15), rgba(0,0,0,0.15)),
+    radial-gradient(circle at 50% 35%, #cfcfcf, #777 42%, #111 80%);
+  filter: grayscale(1);
+}
+
+.sample-strip div:last-child {
+  margin-bottom: 0;
+}
+
+.landing-copy {
+  max-width: 430px;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  font-family: "Courier New", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(4rem, 9vw, 8.5rem);
+  line-height: 0.78;
+  letter-spacing: -6px;
+  font-weight: 400;
+}
+
+.subtitle {
+  max-width: 350px;
+  margin: 26px 0;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #4c4244;
+}
+
+/* booth */
+.booth-layout {
+  position: relative;
+  z-index: 2;
+  min-height: calc(100vh - 56px);
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 22px;
+  text-align: center;
+}
+
+.booth-copy h2 {
+  margin: 0;
+  font-size: clamp(2.4rem, 6vw, 5rem);
+  font-weight: 400;
+  letter-spacing: -3px;
+}
+
+.booth-copy p {
+  margin: 10px auto;
+  max-width: 330px;
+  font-family: "Courier New", monospace;
+  font-size: 0.8rem;
+}
+
+.camera-frame {
+  position: relative;
+  width: min(360px, 82vw);
+  aspect-ratio: 3 / 4;
+  padding: 8px;
+  background: #050505;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.34);
+}
+
+.camera-frame::before {
+  content: "ready";
+  position: absolute;
+  top: -28px;
+  left: 0;
+  font-family: "Courier New", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+}
+
+video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+  filter: grayscale(1) contrast(1.12) brightness(0.96);
+  background: #111;
+}
+
+.countdown {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: white;
+  font-family: "Courier New", monospace;
+  font-size: 5rem;
+  text-shadow: 3px 3px 0 black;
+}
+
+.controls {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.mini-strip {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  max-width: 430px;
+}
+
+.mini-strip img {
+  width: 78px;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.1);
+  border: 5px solid #050505;
+}
+
+/* editor */
+.editor-layout {
+  position: relative;
+  z-index: 2;
+  min-height: calc(100vh - 56px);
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 36px;
+  align-items: center;
+  width: min(1050px, 100%);
+  margin: 0 auto;
+}
+
+.panel {
+  padding: 22px;
+  background: rgba(248, 243, 236, 0.76);
+  border: 1.5px solid rgba(28, 26, 27, 0.65);
+  backdrop-filter: blur(6px);
+}
+
+.panel h3 {
+  margin: 24px 0 10px;
+  font-family: "Courier New", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.panel h3:first-of-type {
+  margin-top: 0;
+}
+
+
+.wallpaper-grid,
+.sticker-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+
+.wallpaper-option,
+.sticker-option {
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: hidden;
+  background: rgba(255,255,255,0.65);
+}
+
+.wallpaper-option {
+  aspect-ratio: 3 / 4;
+}
+
+.wallpaper-option img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* active selected wallpaper */
+.wallpaper-option.active {
+  outline: 2px solid #1c1a1b;
+  outline-offset: 3px;
+}
+
+.sticker-option {
+  aspect-ratio: 1 / 1;
+  padding: 7px;
+}
+
+.sticker-option img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+input {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1.5px solid var(--ink);
+  background: rgba(255,255,255,0.7);
+  font-size: 0.78rem;
+}
+
+.preview-area {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+}
+
+/* story preview */
+.story-canvas {
+  position: relative;
+  width: 360px;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+
+/* tiny black photostrip */
+.photo-strip {
+  position: relative;
+  z-index: 3;
+  width: 105px;
+  padding: 3px;
+  background: #050505;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.photo-strip img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  filter: grayscale(1) contrast(1.18) brightness(0.96);
+}
+
+.caption {
+  display: none;
+}
+
+.photo-strip::before {
+  display: none;
+}
+
+.caption {
+  margin: 0;
+  padding: 6px 0 3px;
+  color: white;
+  font-family: "Courier New", monospace;
+  font-size: 8px;
+  line-height: 1.2;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+.sticker {
+  position: absolute;
+  z-index: 4;
+  font-size: 2rem;
+  color: #fff4bd;
+  user-select: none;
+  text-shadow: 1px 1px 0 rgba(28,26,27,0.2);
+}
+
+.booth-signature {
+  display: none;
+}
+
+#canvas {
+  display: none;
+}
+
+.story-canvas {
+  position: relative;
+  width: 360px;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+
+.png-sticker {
+  position: absolute;
+  z-index: 20;
+  width: 52px;
+  height: auto;
+  object-fit: contain;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.photo-strip {
+  z-index: 10;
+}
+
+@media (max-width: 800px) {
+  .screen {
+    padding: 20px;
+  }
+
+  .landing-composition,
+  .editor-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .landing-composition {
+    gap: 32px;
+    text-align: center;
+  }
+
+  .landing-copy {
+    margin: 0 auto;
+  }
+
+  .panel {
+    order: 2;
+  }
+
+  .tiny-nav {
+    gap: 18px;
+    flex-direction: column;
+  }
+}

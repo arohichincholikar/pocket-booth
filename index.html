@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pocket Booth</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+
+    <section id="landing" class="screen active story-bg">
+      <div class="tiny-nav">
+        <span>pocket booth</span>
+        <span>best viewed with camera access</span>
+      </div>
+
+      <div class="landing-composition">
+        <div class="sample-strip">
+          <div></div><div></div><div></div><div></div>
+        </div>
+
+        <div class="landing-copy">
+          <p class="eyebrow">digital photobooth</p>
+          <h1>Pocket<br>Booth</h1>
+          <p class="subtitle">
+            take four black & white portraits and turn them into a story-ready keepsake.
+          </p>
+          <button id="enterBtn">enter booth</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="booth" class="screen story-bg">
+      <div class="booth-layout">
+        <div class="booth-copy">
+          <p class="eyebrow">step 01</p>
+          <h2>take your strip</h2>
+          <p>four portraits. black and white. no overthinking.</p>
+        </div>
+
+        <div class="camera-frame">
+          <video id="video" autoplay playsinline></video>
+          <div id="countdown" class="countdown"></div>
+        </div>
+
+        <div class="controls">
+          <button id="captureBtn">take photo</button>
+          <button id="retakeBtn">retake all</button>
+          <button id="continueBtn">customize</button>
+        </div>
+
+        <div id="miniStrip" class="mini-strip"></div>
+      </div>
+    </section>
+
+    <section id="editor" class="screen story-bg">
+      <div class="editor-layout">
+        <aside class="panel">
+          <p class="eyebrow">step 02</p>
+          <h3>wallpaper</h3>
+          <div class="wallpaper-grid">
+            <button class="wallpaper-option active" data-wallpaper="assets/backgrounds/stripes.png">
+                <img src="assets/backgrounds/stripes.png" alt="Pink stripes">
+            </button>
+            <button class="wallpaper-option" data-wallpaper="assets/backgrounds/gingham.png">
+                <img src="assets/backgrounds/gingham.png" alt="Blue gingham">
+            </button>
+            <button class="wallpaper-option" data-wallpaper="assets/backgrounds/cherry.png">
+                <img src="assets/backgrounds/cherry.png" alt="Cherries">
+            </button>
+            <button class="wallpaper-option" data-wallpaper="assets/backgrounds/lilies.png">
+                <img src="assets/backgrounds/lilies.png" alt="Lilies">
+            </button>
+            <button class="wallpaper-option" data-wallpaper="assets/backgrounds/polkadots.png">
+                <img src="assets/backgrounds/polkadots.png" alt="Polka dots">
+            </button>
+          </div>
+        <h3>caption</h3>
+        <input id="captionInput" type="text" placeholder="soft evidence of today" />
+        <h3>stickers</h3>
+          <div class="sticker-grid">
+            <button class="sticker-option" data-sticker-img="assets/stickers/star.png">
+                <img src="assets/stickers/star.png" alt="Star">
+            </button>
+            <button class="sticker-option" data-sticker-img="assets/stickers/calico.png">
+                <img src="assets/stickers/calico.png" alt="Calico">
+            </button>
+            <button class="sticker-option" data-sticker-img="assets/stickers/cats.png">
+                <img src="assets/stickers/cats.png" alt="Cats">
+            </button>
+            <button class="sticker-option" data-sticker-img="assets/stickers/cloud.png">
+                <img src="assets/stickers/cloud.png" alt="Cloud">
+            </button>
+            <button class="sticker-option" data-sticker-img="assets/stickers/girl.png">
+                <img src="assets/stickers/girl.png" alt="Girl">
+            </button>
+            <button class="sticker-option" data-sticker-img="assets/stickers/heart.png">
+                <img src="assets/stickers/heart.png" alt="Heart">
+            </button>
+            <button class="sticker-option" data-sticker-img="assets/stickers/ladybug.png">
+                <img src="assets/stickers/ladybug.png" alt="Ladybug">
+            </button>
+            <button class="sticker-option" data-sticker-img="assets/stickers/miffy.png">
+                <img src="assets/stickers/miffy.png" alt="Miffy">
+            </button>
+            <button class="sticker-option" data-sticker-img="assets/stickers/stamp.png">
+                <img src="assets/stickers/stamp.png" alt="Stamp">
+            </button>
+            <button class="sticker-option" data-sticker-img="assets/stickers/swirl.png">
+                <img src="assets/stickers/swirl.png" alt="Swirl">
+            </button>
+          </div>
+        </aside>
+
+        <section class="preview-area">
+          <div class="story-canvas">
+            <div id="photoStrip" class="photo-strip"></div>
+            <p class="booth-signature">♡ made with pocket booth</p>
+          </div>
+
+          <div class="controls">
+            <button id="downloadBtn">download story</button>
+            <button id="backBtn">back</button>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <canvas id="canvas"></canvas>
+  <script src="script.js"></script>
+</body>
+</html>
